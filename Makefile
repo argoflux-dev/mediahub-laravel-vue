@@ -28,6 +28,11 @@ ifneq (,$(wildcard .env))
     export
 endif
 
+# Match container user IDs with the host user
+WWWUID := $(if $(SUDO_UID),$(SUDO_UID),$(shell id -u))
+WWWGID := $(if $(SUDO_GID),$(SUDO_GID),$(shell id -g))
+export WWWUID WWWGID
+
 SHELL := /bin/bash
 
 help: ## Show this help message

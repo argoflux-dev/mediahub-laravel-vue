@@ -1,7 +1,9 @@
 FROM php:8.4-fpm-alpine
 
 # Build arguments
-ARG ENABLE_XDEBUG=true
+ARG ENABLE_XDEBUG=false
+ARG WWWUID
+ARG WWWGID
 
 # Set working directory
 WORKDIR /var/www/backend
@@ -56,8 +58,8 @@ RUN apk del $PHPIZE_DEPS linux-headers
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
 # Create system user to run Composer and Artisan Commands
-RUN addgroup -g 1000 www && \
-    adduser -D -u 1000 -G www www
+RUN addgroup -g "${WWWGID}" www && \
+    adduser -D -u "${WWWUID}" -G www www
 
 # Copy application files
 COPY --chown=www:www . /var/www
