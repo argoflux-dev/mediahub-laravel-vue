@@ -4,6 +4,10 @@ services:
     build:
       context: .
       dockerfile: docker/php-fpm/Dockerfile
+      args:
+        - ENABLE_XDEBUG=${ENABLE_XDEBUG:-false}
+        - WWWUID=${WWWUID:?WWWUID is not set}
+        - WWWGID=${WWWGID:?WWWGID is not set}
     container_name: mediahub_api
     restart: unless-stopped
     working_dir: /var/www/backend
